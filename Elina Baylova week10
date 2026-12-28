@@ -1,0 +1,70 @@
+
+
+#include <iostream>
+
+//task1
+int toDecimalNumberSystem(int number, int k) {
+	int multiplier = 1;
+	int res = 0;
+	while (number > 0) {
+		res = res + (number % 10) * multiplier;
+		multiplier *= k;
+		number /= 10;
+	}
+	return res;
+}
+//task2
+int toKthNumberSystem(int number, int k) {
+	int res = 0;
+	int multiplier = 1;
+	while (number > 0) {
+		res = res + (number % k)*multiplier;
+		multiplier *= 10;
+		number /= k;
+	}
+	return res;
+}
+//task3
+int fromKthToMthNumberSystem(int number, int k, int s) {
+	int multiplier = 1;
+	int res = 0;
+	while (number){
+		res = res + (number % 10) * multiplier;
+		multiplier *= k;
+		number /= 10;
+	}
+	number = res;
+	res = 0;
+	multiplier = 1;
+	while (number > 0) {
+		res = res + (number % s) * multiplier;
+		multiplier *= 10;
+		number /= s;
+	}
+	return res;
+}
+
+int main()
+{
+//task1
+	std::cout << "Task 1\n";
+	std::cout << "Enter a number in k-th number system and the base of the number system: ";
+	int num1, k1;
+	std::cin >> num1 >> k1;
+	std::cout << toDecimalNumberSystem(num1,k1);
+//task2
+	std::cout << "\nTask 2\n";
+	std::cout << "Enter a number in decimal number system and the base of the number system: ";
+	int num2, k2;
+	std::cin >> num2;
+	std::cin >> k2;
+	std::cout<<toKthNumberSystem(num2, k2);
+//task3
+	std::cout << "\nTask 3\n";
+	std::cout << "Enter a number in k-th number system, k for the base of the number system and m for the system of the converted number: ";
+	int num3, k3, m;
+	std::cin >> num3>>k3>>m;
+	std::cout << fromKthToMthNumberSystem(num3, k3,m);
+
+}
+
